@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hudud AI — Murojaat va Rasmiy Manbalar Portali</title>
+  <style>
+    :root {
+      --navy: #0f3d6e;
+      --navy-dark: #092747;
+      --accent: #1d63b8;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #162230;
+      --muted: #58697d;
+      --border: #d9e2ec;
+      --ok-bg: #eef7f1;
+      --ok-text: #1b6b3a;
+      --warn-bg: #fff8e7;
+      --warn-text: #8a5a00;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 16px;
+      border-bottom: 3px solid #c99a2e;
+    }
+    .topbar-inner, .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .brand-sub {
+      font-size: 12px;
+      opacity: 0.9;
+      margin: 2px 0 0;
+    }
+    .hotlines {
+      font-size: 12px;
+      background: rgba(255,255,255,0.12);
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .tab-btn.active {
+      background: #fff;
+      color: var(--navy);
+      border-color: #fff;
+    }
+    .container {
+      padding: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(15, 61, 110, 0.05);
+    }
+    h2, h3 {
+      margin-top: 0;
+      color: var(--navy);
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    select, textarea, input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 640px) {
+      .row-2 { grid-template-columns: 1fr 1fr; }
+    }
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    button.primary {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: #eef3f9;
+      color: var(--navy);
+      border: 1px solid #c5d3e3;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      margin-bottom: 8px;
+    }
+    .warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    .draft-box {
+      white-space: pre-wrap;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    .link-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .link-list { grid-template-columns: 1fr 1fr; }
+    }
+    .link-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fcfdff;
+    }
+    .link-item a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .link-item a:hover { text-decoration: underline; }
+    .hidden { display: none; }
+    .poll-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div>
+          <h1 class="brand-title">Hudud AI — Rasmiy Murojaat va Tahlil Portali</h1>
+          <p class="brand-sub">O‘zbekiston Respublikasi rasmiy manbalariga yo‘naltiruvchi veb-ilova</p>
+        </div>
+        <div class="hotlines">Soliq: 1198 | Yagona xizmat: 1242</div>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('tab-murojaat', this)">1. Murojaat tayyorlash</button>
+        <button class="tab-btn" onclick="switchTab('tab-hudud', this)">2. Hududlar va So‘rovnoma</button>
+        <button class="tab-btn" onclick="switchTab('tab-manba', this)">3. Rasmiy saytlar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-murojaat">
+      <div class="card">
+        <h2>Muammoni tahlil qilish va murojaat loyihasi</h2>
+        <div class="row row-2">
+          <div>
+            <label for="regionSelect">Hududni tanlang (14 ta hudud)</label>
+            <select id="regionSelect"></select>
+          </div>
+          <div>
+            <label for="fullName">F.I.Sh. (ixtiyoriy, loyiha uchun)</label>
+            <input type="text" id="fullName" placeholder="Masalan: Salimov Shoyatbek" />
+          </div>
+        </div>
+
+        <label for="problemInput">Muammo mazmunini yozing</label>
+        <textarea id="problemInput" placeholder="Masalan: Mahallamizda ko‘cha yoritgichi 5 kundan beri ishlamayapti yoki soliq hisobimdagi STIR/kadastr ma’lumotida tafovut bor..."></textarea>
+
+        <div class="btn-group">
+          <button class="primary" onclick="analyzeProblem()">Muammoni tahlil qilish va loyiha tuzish</button>
+          <button class="secondary" onclick="downloadTxt()">TXT yuklab olish</button>
+          <button class="secondary" onclick="window.print()">Chop etish / PDF saqlash</button>
+        </div>
+
+        <div class="warn">
+          Eslatma: Ilova murojaatni avtomatik tarzda davlat organiga yubormaydi. Matnni tekshirib, rasmiy portal orqali o‘zingiz yuborasiz.
+        </div>
+      </div>
+
+      <div id="analysisResult" class="card hidden"></div>
+    </section>
+
+    <section id="tab-hudud" class="hidden">
+      <div class="card">
+        <h2>Hududiy ma’lumot va interaktiv so‘rovnoma</h2>
+        <p id="selectedRegionInfo">Hudud tanlanmagan.</p>
+        <h3>So‘rovnoma: Davlat xizmatlari va soliq tushunchalari</h3>
+        <form onsubmit="submitPoll(event)">
+          <label class="poll-option">
+            <input type="radio" name="poll" value="Ha, tushuncha oldim" required />
+            Ha, murojaat qilganimda aniq tushuncha va yo‘nalish oldim
+          </label>
+          <label class="poll-option">
+            <input type="radio" name="poll" value="Qisman tushunarli bo‘ldi" />
+            Qisman tushunarli bo‘ldi, qo‘shimcha ma’lumot kerak
+          </label>
+          <label class="poll-option">
+            <input type="radio" name="poll" value="Yo‘q, qiyinchilik bo‘ldi" />
+            Yo‘q, murojaat va tekshiruv jarayonida qiyinchilik bo‘ldi
+          </label>
+          <button type="submit" class="primary">Ovoz berish</button>
+        </form>
+        <div id="pollStatus" class="warn hidden"></div>
+      </div>
+    </section>
+
+    <section id="tab-manba" class="hidden">
+      <div class="card">
+        <h2>Rasmiy davlat manbalari</h2>
+        <div class="link-list">
+          <div class="link-item">
+            <div><a href="https://my.gov.uz" target="_blank" rel="noopener">my.gov.uz</a></div>
+            <small>Yagona interaktiv davlat xizmatlari portali — murojaat va xizmatlar.</small>
+          </div>
+          <div class="link-item">
+            <div><a href="https://soliq.uz" target="_blank" rel="noopener">soliq.uz</a></div>
+            <small>O‘zbekiston Respublikasi Soliq qo‘mitasi — STIR, soliq va xizmatlar.</small>
+          </div>
+          <div class="link-item">
+            <div><a href="https://kadastr.uz" target="_blank" rel="noopener">kadastr.uz</a></div>
+            <small>Kadastr agentligi — yer va ko‘chmas mulk ma’lumotlari.</small>
+          </div>
+          <div class="link-item">
+            <div><a href="https://gov.uz" target="_blank" rel="noopener">gov.uz</a></div>
+            <small>O‘zbekiston Respublikasi Hukumat portali va davlat organlari.</small>
+          </div>
+          <div class="link-item">
+            <div><a href="https://chamber.uz" target="_blank" rel="noopener">chamber.uz</a></div>
+            <small>Savdo-sanoat palatasi — tadbirkorlik va biznes murojaatlari.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const REGIONS = [
+      "Qoraqalpog‘iston Respublikasi",
+      "Andijon viloyati",
+      "Buxoro viloyati",
+      "Jizzax viloyati",
+      "Qashqadaryo viloyati",
+      "Navoiy viloyati",
+      "Namangan viloyati",
+      "Samarqand viloyati",
+      "Surxondaryo viloyati",
+      "Sirdaryo viloyati",
+      "Toshkent viloyati",
+      "Farg‘ona viloyati",
+      "Xorazm viloyati",
+      "Toshkent shahri"
+    ];
+
+    const regionSelect = document.getElementById("regionSelect");
+    REGIONS.forEach(r => {
+      const opt = document.createElement("option");
+      opt.value = r;
+      opt.textContent = r;
+      regionSelect.appendChild(opt);
+    });
+
+    function updateRegionSummary() {
+      const r = regionSelect.value;
+      document.getElementById("selectedRegionInfo").textContent =
+        "Tanlangan hudud: " + r + ". Rasmiy murojaat yuborishdan avval tuman/shahar va manzilni aniq ko‘rsating.";
+    }
+    regionSelect.addEventListener("change", updateRegionSummary);
+    updateRegionSummary();
+
+    function switchTab(tabId, btn) {
+      ["tab-murojaat", "tab-hudud", "tab-manba"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== tabId);
+      });
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function detectCategory(text) {
+      const t = text.toLowerCase();
+      if (t.includes("soliq") || t.includes("stir") || t.includes("qqs") || t.includes("deklaratsiya")) {
+        return {
+          title: "Soliq va soliqqa tortish masalasi",
+          org: "O‘zbekiston Respublikasi Soliq qo‘mitasi",
+          url: "https://soliq.uz",
+          questions: [
+            "Qaysi soliq turi yoki xizmat bo‘yicha tafovut yoki savol yuzaga keldi?",
+            "STIR yoki shaxsiy kabinetdagi tegishli sana/davr ma’lumoti bormi?",
+            "Avval soliq organiga murojaat qilganmisiz va javob olganmisiz?"
+          ]
+        };
+      }
+      if (t.includes("kadastr") || t.includes("yer") || t.includes("uy") || t.includes("mulk")) {
+        return {
+          title: "Kadastr va ko‘chmas mulk masalasi",
+          org: "Kadastr agentligi",
+          url: "https://kadastr.uz",
+          questions: [
+            "Ob’ektning aniq manzili yoki kadastr raqami ma’lumotlari bormi?",
+            "Muammo hujjat rasmiylashtirish, chegara yoki ma’lumot yangilash bilan bog‘liqmi?",
+            "Tegishli hujjat nusxasi yoki ariza raqami mavjudmi?"
+          ]
+        };
+      }
+      if (t.includes("tadbirkor") || t.includes("biznes") || t.includes("litsenziya") || t.includes("ruxsat")) {
+        return {
+          title: "Tadbirkorlik va biznes masalasi",
+          org: "Savdo-sanoat palatasi / Vakolatli idora",
+          url: "https://chamber.uz",
+          questions: [
+            "Faoliyat turi va hududdagi tuman/shahar aniq ko‘rsatilganmi?",
+            "Qaysi ruxsatnoma, hisobot yoki infratuzilma masalasida to‘siq bor?",
+            "Hujjat yoki ariza raqami ko‘rsatila oladimi?"
+          ]
+        };
+      }
+      return {
+        title: "Hududiy infratuzilma va davlat xizmati masalasi",
+        org: "Hududiy hokimlik / Yagona interaktiv davlat xizmatlari portali",
+        url: "https://my.gov.uz",
+        questions: [
+          "Muammo sodir bo‘lgan aniq mahalla, ko‘cha yoki manzil qaysi?",
+          "Holat qachondan beri davom etmoqda va kimlarga ta’sir qilyapti?",
+          "Rasmiy portalda avval ariza yoki murojaat qoldirilganmi?"
+        ]
+      };
+    }
+
+    let latestDraftText = "";
+
+    function analyzeProblem() {
+      const raw = document.getElementById("problemInput").value.trim();
+      const region = regionSelect.value;
+      const fullName = document.getElementById("fullName").value.trim() || "Fuqaro / Murojaatchi";
+      const box = document.getElementById("analysisResult");
+
+      if (!raw) {
+        box.classList.remove("hidden");
+        box.innerHTML = '<div class="warn">Iltimos, avval muammo mazmunini yozing.</div>';
+        return;
+      }
+
+      const info = detectCategory(raw);
+      const draft =
+`Murojaat loyihasi
+Hudud: ${region}
+Yo‘nalish: ${info.title}
+Mas’ul / tekshiruv manbasi: ${info.org} (${info.url})
+Murojaatchi: ${fullName}
+
+Muammo bayoni:
+${raw}
+
+So‘raladigan choralar:
+1. Holatni o‘rganib, amaldagi qonunchilikka muvofiq rasmiy javob va yechim taqdim etish.
+2. Zarur hollarda ${info.url} hamda my.gov.uz orqali tekshiruv natijasini ma’lum qilish.`;
+
+      latestDraftText = draft;
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <span class="badge">Tahlil yakunlandi</span>
+        <h3>Aniqlangan yo‘nalish: ${info.title}</h3>
+        <p><strong>Tavsiya etiladigan rasmiy sayt:</strong> <a href="${info.url}" target="_blank" rel="noopener">${info.url}</a> (${info.org})</p>
+        <h4>Aniqlashtiruvchi savollar:</h4>
+        <ul>${info.questions.map(q => "<li>" + q + "</li>").join("")}</ul>
+        <h4>Tayyor murojaat loyihasi:</h4>
+        <div class="draft-box">${draft}</div>
+      `;
+    }
+
+    function downloadTxt() {
+      if (!latestDraftText) {
+        analyzeProblem();
+      }
+      if (!latestDraftText) return;
+      const blob = new Blob([latestDraftText], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "hudud-ai-murojaat.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function submitPoll(e) {
+      e.preventDefault();
+      const checked = document.querySelector('input[name="poll"]:checked');
+      const status = document.getElementById("pollStatus");
+      if (checked) {
+        status.classList.remove("hidden");
+        status.textContent = "Javobingiz qabul qilindi: «" + checked.value + "».";
+      }
+    }
+  </script>
+</body>
+</html>
